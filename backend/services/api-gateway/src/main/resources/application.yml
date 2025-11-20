@@ -1,0 +1,11 @@
+# Local configuration file for API Gateway (Default/Fallback). 
+# Used if the Config Server is inaccessible.
+
+server:
+  port: 8080
+
+eureka:
+  client:
+    serviceUrl:
+      # يفترض أن Discovery Server يعمل محليًا على المنفذ الافتراضي 8761
+      defaultZone: http://localhost:8761/eureka

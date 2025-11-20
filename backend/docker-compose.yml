@@ -1,0 +1,183 @@
+version: '3.9'
+
+services:
+  # ========================
+  # Core Infrastructure
+  # ========================
+  config-server:
+    build: ./config-server
+    container_name: config-server
+    ports:
+      - "8888:8888"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+
+  discovery-server:
+    build: ./discovery-server
+    container_name: discovery-server
+    ports:
+      - "8761:8761"
+    depends_on:
+      - config-server
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - CONFIG_SERVER_URL=http://config-server:8888
+
+  api-gateway:
+    build: ./api-gateway
+    container_name: api-gateway
+    ports:
+      - "8080:8080"
+    depends_on:
+      - discovery-server
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - CONFIG_SERVER_URL=http://config-server:8888
+      - EUREKA_SERVER_URL=http://discovery-server:8761/eureka/
+
+  # ========================
+  # Business Microservices
+  # ========================
+
+  user-service:
+    build: ./user-service
+    container_name: user-service
+    ports:
+      - "8100:8100"
+    depends_on:
+      - discovery-server
+    environment:
+      - CONFIG_SERVER_URL=http://config-server:8888
+      - EUREKA_SERVER_URL=http://discovery-server:8761/eureka/
+
+  vehicle-service:
+    build: ./vehicle-service
+    container_name: vehicle-service
+    ports:
+      - "8101:8101"
+    depends_on:
+      - discovery-server
+
+  location-service:
+    build: ./location-service
+    container_name: location-service
+    ports:
+      - "8102:8102"
+    depends_on:
+      - discovery-server
+
+  order-service:
+    build: ./order-service
+    container_name: order-service
+    ports:
+      - "8103:8103"
+    depends_on:
+      - discovery-server
+
+  car-breakdown-order-service:
+    build: ./car-breakdown-order-service
+    container_name: car-breakdown-order-service
+    ports:
+      - "8104:8104"
+    depends_on:
+      - discovery-server
+
+  car-maintenance-order-service:
+    build: ./car-maintenance-order-service
+    container_name: car-maintenance-order-service
+    ports:
+      - "8105:8105"
+    depends_on:
+      - discovery-server
+
+  car-wash-management-service:
+    build: ./car-wash-management-service
+    container_name: car-wash-management-service
+    ports:
+      - "8106:8106"
+    depends_on:
+      - discovery-server
+
+  furniture-move-order-service:
+    build: ./furniture-move-order-service
+    container_name: furniture-move-order-service
+    ports:
+      - "8107:8107"
+    depends_on:
+      - discovery-server
+
+  spareparts-order-service:
+    build: ./spareparts-order-service
+    container_name: spareparts-order-service
+    ports:
+      - "8108:8108"
+    depends_on:
+      - discovery-server
+
+  financial-service:
+    build: ./financial-service
+    container_name: financial-service
+    ports:
+      - "8109:8109"
+    depends_on:
+      - discovery-server
+
+  coupon-service:
+    build: ./coupon-service
+    container_name: coupon-service
+    ports:
+      - "8110:8110"
+    depends_on:
+      - discovery-server
+
+  reward-service:
+    build: ./reward-service
+    container_name: reward-service
+    ports:
+      - "8111:8111"
+    depends_on:
+      - discovery-server
+
+  offers-service:
+    build: ./offers-service
+    container_name: offers-service
+    ports:
+      - "8112:8112"
+    depends_on:
+      - discovery-server
+
+  notifications-service:
+    build: ./notifications-service
+    container_name: notifications-service
+    ports:
+      - "8113:8113"
+    depends_on:
+      - discovery-server
+
+  service-management-service:
+    build: ./service-management-service
+    container_name: service-management-service
+    ports:
+      - "8114:8114"
+    depends_on:
+      - discovery-server
+
+  shared-lookup-service:
+    build: ./shared-lookup-service
+    container_name: shared-lookup-service
+    ports:
+      - "8115:8115"
+    depends_on:
+      - discovery-server
+
+  media-service:
+    build: ./media-service
+    container_name: media-service
+    ports:
+      - "8116:8116"
+    depends_on:
+      - discovery-server
+
+networks:
+  default:
+    name: mebroker-network

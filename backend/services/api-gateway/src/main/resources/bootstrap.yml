@@ -1,0 +1,10 @@
+# This file is the first to be loaded. Its primary function is to specify the application name
+# and enable connection to the Spring Cloud Config Server to retrieve other settings.
+
+spring:
+  application:
+    name: api-gateway # Name used to fetch the configuration file (config-repo/api-gateway.yml)
+  
+  config:
+    # Using 'optional:' allows the service to run even if the Config Server is unavailable.
+    import: optional:config-server:http://localhost:8888 

@@ -1,0 +1,6 @@
+# قد تحتاج هذه الإعدادات في بعض البيئات التي تعتمد على Config Server
+spring:
+  application:
+    name: api-gateway-test
+  config:
+    import: optional:configserver:http://localhost:8888

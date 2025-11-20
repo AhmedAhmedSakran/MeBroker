@@ -1,0 +1,400 @@
+mebroker-platform/
+│
+├── README.md
+├── .gitignore
+├── docker-compose.yml                # local dev setup
+├── scripts/                          # deployment, DB, CI/CD scripts
+│   ├── build-all.sh
+│   ├── deploy-dev.sh
+│   ├── deploy-prod.sh
+│   └── build-docker.sh
+│
+├── config-repo/                      # externalized configs for Spring Cloud Config Server , used by config-server
+│   ├── application.yml
+│   ├── api-gateway-dev.yml
+│   ├── api-gateway-staging.yml
+│   ├── api-gateway-prod.yml
+│   ├── car-breakdown-order-service-dev.yml
+│   ├── car-breakdown-order-service-staging.yml
+│   ├── car-breakdown-order-service-prod.yml
+│   ├── car-maintenance-order-service-dev.yml
+│   ├── car-maintenance-order-service-staging.yml
+│   ├── car-maintenance-order-service-prod.yml
+│   ├── car-wash-management-service-dev.yml
+│   ├── car-wash-management-service-staging.yml
+│   ├── car-wash-management-service-prod.yml
+│   ├── config-server-dev.yml
+│   ├── config-server-staging.yml
+│   ├── config-server-prod.yml
+│   ├── coupon-service-dev.yml
+│   ├── coupon-service-staging.yml
+│   ├── coupon-service-prod.yml
+│   ├── discovery-server-dev.yml
+│   ├── discovery-server-staging.yml
+│   ├── discovery-server-prod.yml
+│   ├── financial-service-dev.yml
+│   ├── financial-service-staging.yml
+│   ├── financial-service-prod.yml
+│   ├── furniture-move-order-service-dev.yml
+│   ├── furniture-move-order-service-staging.yml
+│   ├── furniture-move-order-service-prod.yml
+│   ├── location-service-dev.yml
+│   ├── location-service-staging.yml
+│   ├── location-service-prod.yml
+│   ├── media-service-dev.yml
+│   ├── media-service-staging.yml
+│   ├── media-service-prod.yml
+│   ├── notifications-service-dev.yml
+│   ├── notifications-service-staging.yml
+│   ├── notifications-service-prod.yml
+│   ├── offers-service-dev.yml
+│   ├── offers-service-staging.yml
+│   ├── offers-service-prod.yml
+│   ├── order-service-dev.yml
+│   ├── order-service-staging.yml
+│   ├── order-service-prod.yml
+│   ├── reward-service-dev.yml
+│   ├── reward-service-staging.yml
+│   ├── reward-service-prod.yml
+│   ├── service-management-service-dev.yml
+│   ├── service-management-service-staging.yml
+│   ├── service-management-service-prod.yml
+│   ├── shared-lookup-service-dev.yml
+│   ├── shared-lookup-service-staging.yml
+│   ├── shared-lookup-service-prod.yml
+│   ├── spareparts-order-service-dev.yml
+│   ├── spareparts-order-service-staging.yml
+│   ├── spareparts-order-service-prod.yml
+│   ├── user-service-dev.yml
+│   ├── user-service-staging.yml
+│   ├── user-service-prod.yml
+│   ├── vehicle-service-dev.yml
+│   ├── vehicle-service-staging.yml
+│   └── vehicle-service-prod.yml
+│
+├── services/                         # all backend services
+│   ├── api-gateway/
+│   │	│   src/main/java/com/thewinnersolutions/mebroker/
+│   │	│   ├── api/controller/
+│   │	│   ├── api/dto/
+│   │	│   ├── domain/entity/
+│   │	│   ├── repo/
+│   │	│   ├── service/interfaces/
+│   │	│   ├── service/impl/
+│   │	│   ├── security/
+│   │	│   └── messaging/
+│   │	└── resources/db/migration/
+│   │	
+│   ├── car-breakdown-order-service/
+│   │	│   src/main/java/com/thewinnersolutions/mebroker/
+│   │	│   ├── api/controller/
+│   │	│   ├── api/dto/
+│   │	│   ├── domain/entity/
+│   │	│   ├── repo/
+│   │	│   ├── service/interfaces/
+│   │	│   ├── service/impl/
+│   │	│   ├── security/
+│   │	│   └── messaging/
+│   │	└── resources/db/migration/
+│   │	
+│   ├── car-maintenance-order-service/
+│   │	│   src/main/java/com/thewinnersolutions/mebroker/
+│   │	│   ├── api/controller/
+│   │	│   ├── api/dto/
+│   │	│   ├── domain/entity/
+│   │	│   ├── repo/
+│   │	│   ├── service/interfaces/
+│   │	│   ├── service/impl/
+│   │	│   ├── security/
+│   │	│   └── messaging/
+│   │	└── resources/db/migration/
+│   │	
+│   ├── car-wash-management-service/
+│   │	│   src/main/java/com/thewinnersolutions/mebroker/
+│   │	│   ├── api/controller/
+│   │	│   ├── api/dto/
+│   │	│   ├── domain/entity/
+│   │	│   ├── repo/
+│   │	│   ├── service/interfaces/
+│   │	│   ├── service/impl/
+│   │	│   ├── security/
+│   │	│   └── messaging/
+│   │	└── resources/db/migration/
+│   │	
+│   ├── config-server/
+│   │	│   src/main/java/com/thewinnersolutions/mebroker/
+│   │	│   ├── api/controller/
+│   │	│   ├── api/dto/
+│   │	│   ├── domain/entity/
+│   │	│   ├── repo/
+│   │	│   ├── service/interfaces/
+│   │	│   ├── service/impl/
+│   │	│   ├── security/
+│   │	│   └── messaging/
+│   │	└── resources/db/migration/
+│   │	
+│   ├── coupon-service/
+│   │	│   src/main/java/com/thewinnersolutions/mebroker/
+│   │	│   ├── api/controller/
+│   │	│   ├── api/dto/
+│   │	│   ├── domain/entity/
+│   │	│   ├── repo/
+│   │	│   ├── service/interfaces/
+│   │	│   ├── service/impl/
+│   │	│   ├── security/
+│   │	│   └── messaging/
+│   │	└── resources/db/migration/
+│   │	
+│   ├── discovery-server/
+│   │	│   src/main/java/com/thewinnersolutions/mebroker/
+│   │	│   ├── api/controller/
+│   │	│   ├── api/dto/
+│   │	│   ├── domain/entity/
+│   │	│   ├── repo/
+│   │	│   ├── service/interfaces/
+│   │	│   ├── service/impl/
+│   │	│   ├── security/
+│   │	│   └── messaging/
+│   │	└── resources/db/migration/
+│   │	
+│   ├── financial-service/
+│   │	│   src/main/java/com/thewinnersolutions/mebroker/
+│   │	│   ├── api/controller/
+│   │	│   ├── api/dto/
+│   │	│   ├── domain/entity/
+│   │	│   ├── repo/
+│   │	│   ├── service/interfaces/
+│   │	│   ├── service/impl/
+│   │	│   ├── security/
+│   │	│   └── messaging/
+│   │	└── resources/db/migration/
+│   │	
+│   ├── furniture-move-order-service/
+│   │	│   src/main/java/com/thewinnersolutions/mebroker/
+│   │	│   ├── api/controller/
+│   │	│   ├── api/dto/
+│   │	│   ├── domain/entity/
+│   │	│   ├── repo/
+│   │	│   ├── service/interfaces/
+│   │	│   ├── service/impl/
+│   │	│   ├── security/
+│   │	│   └── messaging/
+│   │	└── resources/db/migration/
+│   │	
+│   ├── location-service/
+│   │	│   src/main/java/com/thewinnersolutions/mebroker/
+│   │	│   ├── api/controller/
+│   │	│   ├── api/dto/
+│   │	│   ├── domain/entity/
+│   │	│   ├── repo/
+│   │	│   ├── service/interfaces/
+│   │	│   ├── service/impl/
+│   │	│   ├── security/
+│   │	│   └── messaging/
+│   │	└── resources/db/migration/
+│   │	
+│   ├── media-service/
+│   │	│   src/main/java/com/thewinnersolutions/mebroker/
+│   │	│   ├── api/controller/
+│   │	│   ├── api/dto/
+│   │	│   ├── domain/entity/
+│   │	│   ├── repo/
+│   │	│   ├── service/interfaces/
+│   │	│   ├── service/impl/
+│   │	│   ├── security/
+│   │	│   └── messaging/
+│   │	└── resources/db/migration/
+│   │	
+│   ├── notifications-service/
+│   │	│   src/main/java/com/thewinnersolutions/mebroker/
+│   │	│   ├── api/controller/
+│   │	│   ├── api/dto/
+│   │	│   ├── domain/entity/
+│   │	│   ├── repo/
+│   │	│   ├── service/interfaces/
+│   │	│   ├── service/impl/
+│   │	│   ├── security/
+│   │	│   └── messaging/
+│   │	└── resources/db/migration/
+│   │	
+│   ├── offers-service/
+│   │	│   src/main/java/com/thewinnersolutions/mebroker/
+│   │	│   ├── api/controller/
+│   │	│   ├── api/dto/
+│   │	│   ├── domain/entity/
+│   │	│   ├── repo/
+│   │	│   ├── service/interfaces/
+│   │	│   ├── service/impl/
+│   │	│   ├── security/
+│   │	│   └── messaging/
+│   │	└── resources/db/migration/
+│   │	
+│   ├── order-service/
+│   │	│   src/main/java/com/thewinnersolutions/mebroker/
+│   │	│   ├── api/controller/
+│   │	│   ├── api/dto/
+│   │	│   ├── domain/entity/
+│   │	│   ├── repo/
+│   │	│   ├── service/interfaces/
+│   │	│   ├── service/impl/
+│   │	│   ├── security/
+│   │	│   └── messaging/
+│   │	└── resources/db/migration/
+│   │	
+│   ├── reward-service/
+│   │	│   src/main/java/com/thewinnersolutions/mebroker/
+│   │	│   ├── api/controller/
+│   │	│   ├── api/dto/
+│   │	│   ├── domain/entity/
+│   │	│   ├── repo/
+│   │	│   ├── service/interfaces/
+│   │	│   ├── service/impl/
+│   │	│   ├── security/
+│   │	│   └── messaging/
+│   │	└── resources/db/migration/
+│   │	
+│   ├── service-management-service/
+│   │	│   src/main/java/com/thewinnersolutions/mebroker/
+│   │	│   ├── api/controller/
+│   │	│   ├── api/dto/
+│   │	│   ├── domain/entity/
+│   │	│   ├── repo/
+│   │	│   ├── service/interfaces/
+│   │	│   ├── service/impl/
+│   │	│   ├── security/
+│   │	│   └── messaging/
+│   │	└── resources/db/migration/
+│   │	
+│   ├── shared-lookup-service/
+│   │	│   src/main/java/com/thewinnersolutions/mebroker/
+│   │	│   ├── api/controller/
+│   │	│   ├── api/dto/
+│   │	│   ├── domain/entity/
+│   │	│   ├── repo/
+│   │	│   ├── service/interfaces/
+│   │	│   ├── service/impl/
+│   │	│   ├── security/
+│   │	│   └── messaging/
+│   │	└── resources/db/migration/
+│   │	
+│   ├── spareparts-order-service/
+│   │	│   src/main/java/com/thewinnersolutions/mebroker/
+│   │	│   ├── api/controller/
+│   │	│   ├── api/dto/
+│   │	│   ├── domain/entity/
+│   │	│   ├── repo/
+│   │	│   ├── service/interfaces/
+│   │	│   ├── service/impl/
+│   │	│   ├── security/
+│   │	│   └── messaging/
+│   │	└── resources/db/migration/
+│   │	
+│   ├── user-service/
+│   │	│   src/main/java/com/thewinnersolutions/mebroker/
+│   │	│   ├── api/controller/
+│   │	│   ├── api/dto/
+│   │	│   ├── domain/entity/
+│   │	│   ├── repo/
+│   │	│   ├── service/interfaces/
+│   │	│   ├── service/impl/
+│   │	│   ├── security/
+│   │	│   └── messaging/
+│   │	└── resources/db/migration/
+│   │	
+│   └── vehicle-service/
+│   	│   src/main/java/com/thewinnersolutions/mebroker/
+│   	│   ├── api/controller/
+│   	│   ├── api/dto/
+│   	│   ├── domain/entity/
+│   	│   ├── repo/
+│   	│   ├── service/interfaces/
+│   	│   ├── service/impl/
+│   	│   ├── security/
+│   	│   └── messaging/
+│   	└── resources/db/migration/
+│  	
+│
+├── frontend/                         # web or mobile UI projects
+│   ├── android/
+│   ├── ios/
+│   └── web/
+│
+└── docs/
+    ├── architecture-diagram.png
+	├── architecture.md
+	├── database-schema
+    ├── api-specs.yaml
+	├── db-migrations-guide.md
+    └── setup-guide.md
+	
+	
+	
+------------------------------------------------
+GitFlow:
+--------
+Create a feature/feature-name branch from develop.
+Merge feature into develop via pull request.
+When stable → create release/v1.0 from develop.
+Test, then merge release into both main and develop.
+Deploy main to production.
+
+------------------------------------------------
+main (or master)    → Production-ready code
+develop             → Integration branch for new features
+feature/*           → Individual developer work
+release/*           → Pre-production testing
+bugfix/*            → fixes bugs
+hotfix/*            → Urgent fixes for production
+------------------------------------------------
+spring:
+  profiles:
+    active: dev
+java -jar user-service.jar --spring.profiles.active=dev
+java -jar user-service.jar --spring.profiles.active=prod
+
+
+
+🎯 أين تكتب أوامر التشغيل؟ وما فائدة user-service.yml
+🔧 أين تكتب أوامر التشغيل؟
+1. في سطر الأوامر (CMD/Terminal) مباشرة:
+bash
+# عند تشغيل الـ JAR ملف
+java -jar user-service.jar --spring.profiles.active=dev
+2. في ملفات Dockerfile:
+dockerfile
+FROM openjdk:17-jre-slim
+COPY target/user-service.jar app.jar
+ENTRYPOINT ["java", "-jar", "/app.jar", "--spring.profiles.active=prod"]
+3. في docker-compose.yml:
+yaml
+version: '3.8'
+services:
+  user-service:
+    image: user-service:latest
+    command: ["java", "-jar", "/app.jar", "--spring.profiles.active=prod"]
+    environment:
+      - SPRING_PROFILES_ACTIVE=prod
+4. في Jenkins Pipeline:
+groovy
+pipeline {
+    stages {
+        stage('Deploy') {
+            steps {
+                sh 'java -jar user-service.jar --spring.profiles.active=prod'
+            }
+        }
+    }
+}
+5. في Kubernetes Deployment:
+yaml
+apiVersion: apps/v1
+kind: Deployment
+spec:
+  template:
+    spec:
+      containers:
+      - name: user-service
+        image: user-service:latest
+        command: ["java", "-jar", "/app.jar", "--spring.profiles.active=prod"]
+
+

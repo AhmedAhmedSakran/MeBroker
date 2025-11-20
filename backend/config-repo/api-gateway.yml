@@ -1,0 +1,31 @@
+# This file is the API Gateway settings.
+# It is loaded by the Config Server when the gateway starts.
+
+#1. Server Port
+server:
+  port: 8080
+
+#2. Eureka Client Settings (to connect to Discovery Server)
+eureka:
+  client:
+    service-url:
+      # Name of the Discovery Server
+      defaultZone: http://discovery-server:8761/eureka
+
+#3. Spring Cloud Gateway Settings
+spring:
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true   # Activate Dynamic Routing
+          lower-case-service-id: true
+      default-filters:
+        # Filter to manage CORS hydration (add access control)
+        - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials
+
+#4. JWT (Strong Secret Key and Token Source) Settings
+jwt:
+  # This key must be changed in production to a longer, more complex value.
+  secret: MEBROKER_PLATFORM_SUPER_SECURE_JWT_SECRET_FOR_PROD_ENVIRONMENT
+  issuer: mebroker

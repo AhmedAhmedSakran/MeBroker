@@ -1,0 +1,25 @@
+global:
+  message: "This is a global configuration for all services"
+
+server:
+  port: 8080 # منفذ افتراضي (سيتم تجاوزه لكل خدمة)
+    
+spring:
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+  # cloud:
+  #   discovery:
+  #     enabled: true
+
+# تكوين Eureka العميل الافتراضي
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://discovery-server:8761/eureka
+
+# تكوين Actuator الافتراضي (لإظهار الحالة)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"

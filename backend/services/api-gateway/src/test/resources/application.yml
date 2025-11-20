@@ -1,0 +1,24 @@
+# This file overrides main configuration settings specifically for tests (e.g., mvn install).
+# The main application configuration requires the Config Server, but it's usually not running during a build.
+spring:
+  # Explicitly disable the Config Client during testing to prevent the 'No spring.config.import property has been defined' error.
+  cloud:
+    config:
+      enabled: false
+
+  # It's also good practice to use a random port for tests to avoid port conflicts
+  server:
+    port: 0
+
+# This file provides the mandatory properties required for Spring Beans
+# (like JwtService) to initialize correctly during unit tests.
+
+jwt:
+  # يجب أن يكون هذا المفتاح موجودًا للاختبارات!
+  secret: THIS_IS_A_TEST_SECRET_KEY_FOR_TESTS_ONLY_123456789ABCDEFGHIJ
+  issuer: mebroker-test
+
+# نوقف عمل Eureka Client لجعل الاختبارات أسرع
+eureka:
+  client:
+    enabled: false

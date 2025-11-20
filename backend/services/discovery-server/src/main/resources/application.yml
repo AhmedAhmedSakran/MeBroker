@@ -1,0 +1,15 @@
+server:
+  port: 8761
+  
+spring:
+  application:
+    name: discovery-server
+
+eureka:
+  client:
+    # لا تسجل الخادم نفسه في السجل
+    register-with-eureka: false
+    # لا تجلب السجل
+    fetch-registry: false
+  server:
+    wait-time-in-ms-for-sync: 0 # لتسريع بدء التشغيل في البيئة المحلية

@@ -1,0 +1,4 @@
+com\thewinnersolutions\mebroker\common\security\UserContext.class
+com\thewinnersolutions\mebroker\common\CommonLibsApplication.class
+com\thewinnersolutions\mebroker\common\exception\BusinessException.class
+com\thewinnersolutions\mebroker\common\api\ApiResponse.class

@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: common-libs
+
+server:
+  port: 8090

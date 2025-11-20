@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: user-service # Used by 'Config Server' to look up user-service-*.yml
+  profiles:
+    active: dev # Used by Config Server to look up user-service-dev.yml
+  
+  cloud:
+    config:
+      uri: http://localhost:8888 # The address the customer will contact to fetch the configuration
+      # Added a comment explaining the need to change localhost to config-server when deploying to Docker
+      # http://config-server:8888
